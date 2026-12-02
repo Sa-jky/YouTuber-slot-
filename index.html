@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>YouTuber人生スロット</title>
+<style>
+  :root {
+    --bg-base: #090b14;
+    --bg-gradient: radial-gradient(circle at 50% 0%, #1a2342 0%, #090b14 68%);
+    --surface-1: #111629;
+    --surface-2: #18203a;
+    --surface-3: #222c4f;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text-main: #f8fafc;
+    --text-sub: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --accent-cyan: #38bdf8;
+    --accent-gold: #fbbf24;
+    --accent-legend: #f472b6;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+    background: var(--bg-base);
+    background-image: var(--bg-gradient);
+    color: var(--text-main);
+    margin: 0;
+    padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 861px) {
+    body {
+      padding: 28px 24px;
+      align-items: center;
+    }
+    .container {
+      max-width: 1040px;
+    }
+  }
+
+  /* ヘッダーエリア */
+  .app-header {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .header-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent-legend);
+    background: rgba(244, 114, 182, 0.14);
+    border: 1px solid rgba(244, 114, 182, 0.32);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: clamp(24px, 6vw, 32px);
+    font-weight: 900;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.01em;
+    background: linear-gradient(95deg, #ffffff 10%, #fde047 45%, #fb7185 80%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    color: var(--text-sub);
+    font-size: clamp(12.5px, 3.4vw, 14px);
+    margin: 0 0 12px 0;
+  }
+
+  .subtitle strong {
+    color: #fde047;
+    font-weight: 800;
+  }
+
+  .header-stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .header-stat-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-stat-pill .label {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .header-stat-pill .value {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .header-stat-pill .value.cyan {
+    color: var(--accent-cyan);
+  }
+
+  /* ワークスペース（モバイル1カラム / デスクトップ861px以上2カラム） */
+  .workspace-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  @media (min-width: 861px) {
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.05fr) minmax(400px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+  }
+
+  .pane {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /* 1連専用アクションカード */
+  .control-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  button {
+    font-family: inherit;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 800;
+    transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button:hover {
+    filter: brightness(1.06);
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .btn-single-main {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 18px;
+    font-size: clamp(16px, 4.2vw, 18px);
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff512f 0%, #dd2476 100%);
+    box-shadow: 0 8px 24px rgba(221, 36, 118, 0.38);
+    border-radius: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .dex-mobile-toggle {
+    margin-top: 10px;
+    width: 100%;
+    min-height: 44px;
+    background: var(--surface-2);
+    color: var(--text-sub);
+    border: 1px solid var(--border-strong);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+
+  @media (min-width: 861px) {
+    .dex-mobile-toggle {
+      display: none;
+    }
+  }
+
+  /* 初回待機カード */
+  .empty-hero {
+    background: var(--surface-1);
+    border: 1px dashed var(--border-strong);
+    border-radius: 22px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .empty-hero-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-gold);
+  }
+
+  .empty-hero-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+
+  .empty-hero-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* メインリザルトカード */
+  .result-card {
+    display: none;
+    background: var(--surface-1);
+    border: 2px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 18px 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* 伝説（pro）と成功（high）の特別グロー演出 */
+  .result-card.rank-pro {
+    border-color: #f472b6;
+    background: linear-gradient(180deg, rgba(131, 24, 67, 0.45) 0%, rgba(88, 28, 135, 0.22) 35%, var(--surface-1) 65%);
+    box-shadow: 0 0 36px rgba(244, 114, 182, 0.36), inset 0 0 20px rgba(253, 224, 71, 0.12), 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .result-card.rank-high {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, rgba(146, 64, 14, 0.38) 0%, var(--surface-1) 55%);
+    box-shadow: 0 0 26px rgba(251, 191, 36, 0.26), 0 14px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  .result-card.rank-mid {
+    border-color: #38bdf8;
+    background: linear-gradient(180deg, rgba(12, 74, 110, 0.3) 0%, var(--surface-1) 50%);
+  }
+
+  .result-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .result-context-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    letter-spacing: 0.04em;
+  }
+
+  .result-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .badge-rank {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .badge-rank.pro { background: linear-gradient(90deg, #ec4899, #a855f7); color: #fff; }
+  .badge-rank.high { background: #f59e0b; color: #0f172a; }
+  .badge-rank.mid { background: #0284c7; color: #fff; }
+  .badge-rank.low { background: #334155; color: #e2e8f0; }
+
+  .badge-new {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  /* 称号ヒーローボックス */
+  .hero-title-box {
+    background: rgba(9, 11, 20, 0.58);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 15px 12px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(19px, 5.2vw, 24px);
+    font-weight: 900;
+    line-height: 1.4;
+    color: #fde047;
+    margin: 0;
+    word-break: break-word;
+  }
+
+  .result-card.rank-pro .hero-title {
+    background: linear-gradient(90deg, #f9a8d4, #fde047, #67e8f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 総合スコア & 同世代順位パネル */
+  .primary-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .metric-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .metric-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent-cyan);
+    white-space: nowrap;
+  }
+
+  .metric-value {
+    font-size: clamp(22px, 5.8vw, 28px);
+    font-weight: 900;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main);
+  }
+
+  .metric-value.score-num {
+    color: #fde047;
+  }
+
+  .metric-sub {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score-gauge-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .score-gauge-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #fbbf24, #f472b6);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 4カード情報グリッド */
+  .sub-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (min-width: 440px) {
+    .sub-metrics-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .sub-item {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border-subtle);
+    border-radius: 11px;
+    padding: 8px 9px;
+    text-align: left;
+  }
+
+  .sub-item-label {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .sub-item-val {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* シェアボックス */
+  .share-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 11px 12px;
+  }
+
+  .share-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .share-box-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .share-text-preview {
+    font-size: 12px;
+    color: var(--text-sub);
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.5;
+    background: rgba(9, 11, 20, 0.55);
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  .share-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .btn-copy {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 14px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  }
+
+  .btn-x-direct {
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid var(--border-strong);
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease;
+  }
+
+  .btn-x-direct:hover {
+    background: #1e293b;
+  }
+
+  /* 称号図鑑パネル */
+  .dex-panel {
+    display: none;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 15px 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  @media (min-width: 861px) {
+    .dex-panel {
+      display: block !important;
+    }
+  }
+
+  .dex-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .panel-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .dex-progress-wrap {
+    margin-bottom: 10px;
+  }
+
+  .dex-progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .dex-progress-bar {
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .dex-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #a855f7);
+    transition: width 0.3s ease;
+  }
+
+  .dex-filters {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .filter-chip {
+    background: var(--surface-2);
+    color: var(--text-sub);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    min-height: 32px;
+  }
+
+  .filter-chip.active {
+    background: var(--accent-cyan);
+    color: #090b14;
+    border-color: var(--accent-cyan);
+  }
+
+  .dex-reset-btn {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    min-height: 32px;
+    white-space: nowrap;
+  }
+
+  .dex-reset-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+  }
+
+  .dex-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 2px;
+  }
+
+  @media (min-width: 861px) {
+    .dex-list {
+      max-height: 410px;
+    }
+  }
+
+  .dex-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .dex-list::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 999px;
+  }
+
+  .dex-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 8px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dex-row-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    word-break: break-word;
+    line-height: 1.4;
+  }
+
+  .dex-row-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-left: 4px;
+  }
+
+  .tag-mini {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tag-mini.pro { background: rgba(244, 114, 182, 0.25); color: #f9a8d4; }
+  .tag-mini.high { background: rgba(251, 191, 36, 0.22); color: #fde047; }
+  .tag-mini.mid { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+  .tag-mini.low { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+
+  .dex-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    padding: 22px 10px;
+  }
+
+  /* トースト通知 */
+  .toast {
+    position: fixed;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #f8fafc;
+    color: #090b14;
+    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 1000;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <div class="header-eyebrow">
+      <span>大成功できる確率はわずか 0.001%（10万人に1人）</span>
+    </div>
+    <h1>YouTuber人生スロット</h1>
+    <p class="subtitle">
+      大成功できる確率はわずか <strong>0.001%（10万人に1人）</strong><br>
+      同世代の志望者 <strong>1〜100,000人</strong> の1人になる
+    </p>
+    <div class="header-stats-bar">
+      <div class="header-stat-pill">
+        <span class="label">収録称号パターン</span>
+        <span class="value cyan" id="totalPatternsBadge">計算中...</span>
+      </div>
+      <div class="header-stat-pill">
+        <span class="label">プレイ履歴</span>
+        <span class="value" id="lifeCount">累計 0回目の人生</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-grid">
+    <!-- 左カラム：1連スロット操作＆結果表示 -->
+    <div class="pane">
+      <section class="control-card" aria-label="スロット操作">
+        <button type="button" class="btn-single-main" onclick="play()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>人生を回す（1回）</span>
+        </button>
+        <button type="button" class="dex-mobile-toggle" id="dexToggleBtn" onclick="toggleDex()">
+          称号図鑑を開く（<span id="dexCountBtn">0</span>種獲得）
+        </button>
+      </section>
+
+      <!-- 初回待機プレースホルダー -->
+      <div class="empty-hero" id="emptyHero">
+        <div class="empty-hero-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <div class="empty-hero-title">まだYouTuber人生が始まっていません</div>
+        <div class="empty-hero-desc">「人生を回す（1回）」を押して、同世代10万人との競争に挑もう！</div>
+      </div>
+
+      <!-- メインリザルトカード -->
+      <section class="result-card" id="result" aria-live="polite">
+        <div class="result-top-bar">
+          <span class="result-context-label">今回の人生結果</span>
+          <div class="result-badges" id="badgeRow"></div>
+        </div>
+
+        <div class="hero-title-box">
+          <h2 class="hero-title" id="resTitle">「-」</h2>
+        </div>
+
+        <div class="primary-metrics">
+          <div class="metric-box">
+            <div class="metric-header">
+              <span class="metric-label">総合スコア</span>
+              <span class="metric-chip" id="resScoreTier">-</span>
+            </div>
+            <div class="metric-value score-num" id="resOverall">-</div>
+            <div class="score-gauge-track">
+              <div class="score-gauge-fill" id="scoreGaugeFill"></div>
+            </div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-header">
+              <span class="metric-label">同世代順位</span>
+              <span class="metric-chip" id="resTopPercent">上位 -%</span>
+            </div>
+            <div class="metric-value" id="resRank">-</div>
+            <div class="metric-sub" id="resTotalSub">志望者 -人中</div>
+          </div>
+        </div>
+
+        <div class="sub-metrics-grid">
+          <div class="sub-item">
+            <div class="sub-item-label">最終登録者数</div>
+            <div class="sub-item-val" id="resSubs">-</div>
+          </div>
+          <div class="sub-item">
+            <div class="sub-item-label">活動期間</div>
+            <div class="sub-item-val" id="resYears">-</div>
+          </div>
+          <div class="sub-item">
+            <div class="sub-item-label">素質</div>
+            <div class="sub-item-val" id="resTalent">-</div>
+          </div>
+          <div class="sub-item">
+            <div class="sub-item-label">成長の型</div>
+            <div class="sub-item-val" id="resGrowth">-</div>
+          </div>
+        </div>
+
+        <div class="share-box">
+          <div class="share-box-header">
+            <span class="share-box-title">SNSシェア用テキスト</span>
+          </div>
+          <div class="share-text-preview" id="shareText"></div>
+          <div class="share-actions">
+            <button type="button" class="btn-copy" onclick="copyShare()">
+              結果をコピー
+            </button>
+            <a class="btn-x-direct" id="xDirectLink" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">
+              Xで投稿
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 右カラム：称号図鑑パネル -->
+    <div class="pane">
+      <section class="dex-panel" id="dexPanel">
+        <div class="dex-top-row">
+          <span class="panel-title">獲得した称号図鑑</span>
+          <button type="button" class="dex-reset-btn" id="resetDexBtn" onclick="handleResetDex()">データ初期化</button>
+        </div>
+
+        <div class="dex-progress-wrap">
+          <div class="dex-progress-info">
+            <span id="dexStatsText">獲得数：0種</span>
+            <span id="dexPercentText">収集率 0.00%</span>
+          </div>
+          <div class="dex-progress-bar">
+            <div class="dex-progress-fill" id="dexProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="dex-filters" role="tablist" aria-label="ランク絞り込み">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="setDexFilter('all')">すべて</button>
+          <button type="button" class="filter-chip" data-filter="pro" onclick="setDexFilter('pro')">伝説</button>
+          <button type="button" class="filter-chip" data-filter="high" onclick="setDexFilter('high')">成功</button>
+          <button type="button" class="filter-chip" data-filter="mid" onclick="setDexFilter('mid')">中堅</button>
+          <button type="button" class="filter-chip" data-filter="low" onclick="setDexFilter('low')">駆け出し</button>
+        </div>
+
+        <div class="dex-list" id="dexList">
+          <div class="dex-empty">まだ称号がありません。スロットを回そう！</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STORAGE_KEY_DEX = 'youtuber_slot_dex_v4';
+const STORAGE_KEY_LIFE = 'youtuber_slot_life_v4';
+
+// 大成功（伝説）の排出確率：0.001%（10万人に1人 = 0.00001）
+const LEGEND_PROBABILITY = 0.00001;
+
+let life = 0;
+let isSpinning = false;
+let resetConfirmTimer = null;
+let currentDexFilter = 'all';
+let totalPatternCount = 0;
+const collectedTitles = new Map(); // title -> { rankKey, count }
+
+/**
+ * 37,000通り以上の自然なYouTuber称号を生成する辞書データ
+ */
+const titleDictionary = {
+  low: {
+    prefixes: [
+      "登録者300人の", "再生数2桁の", "身内しか見ていない", "コメント0件の", "編集に10時間かける",
+      "マイク音質がガビガビな", "サムネが文字だらけの", "毎日投稿3日で折れた", "収益化がまだ遠い", "機材だけプロ並みの",
+      "初投稿で燃え尽きた", "親バレに怯える", "バイト代を機材に溶かす", "BGMがデカすぎる", "企画会議を1人でする",
+      "ショート動画だけ少し回る", "挨拶が毎回ぎこちない", "照明が暗すぎる", "自撮りの角度が定まらない", "流行に3ヶ月遅れる",
+      "底辺を彷徨う", "いいねを自分で押す", "更新が不定期すぎる", "無編集で垂れ流す", "画面酔いする手ブレの",
+      "テロップ誤字だらけの", "通知オフにされがちな", "登録者増減に一喜一憂する", "夢だけはデカい", "部屋が散かり放題の"
+    ],
+    genres: [
+      "日常Vlog", "メイク動画", "ゲーム実況", "料理手元動画", "ガジェット開封",
+      "作業用BGM", "ペット観察", "弾き語り", "筋トレ記録", "勉強ルーティン",
+      "100均レビュー", "激辛チャレンジ", "心霊スポット突撃", "都市伝説解説", "ASMR",
+      "古着紹介", "ひとり旅", "アニメ感想", "プラモデル制作", "大食い挑戦",
+      "雑談配信", "モーニングルーティン", "購入品紹介", "ダンス踊ってみた", "釣り動画"
+    ],
+    roles: [
+      "見習い", "挑戦者", "投稿者", "初心者", "迷走クリエイター",
+      "動画編集マン", "発信者", "チャレンジャー", "配信者", "新人",
+      "女の子", "青年", "大学生", "社会人", "宅録勢",
+      "愛好家", "ウォッチャー", "記録係", "志望者", "駆け出し勢"
+    ],
+    fixed: [
+      "かわいいだけじゃ伸びない人", "コメント欄の住人", "猫の可愛さに頼り切る飼い主",
+      "実家の犬に再生数を稼がせる人", "登録者100人記念で泣く人", "アンチコメントすら嬉しい新人"
+    ]
+  },
+  mid: {
+    prefixes: [
+      "ジワジワ伸びている", "コアなファンがついた", "ショート動画で跳ねた", "コメント欄が温かい", "サムネの引きが強い",
+      "編集テンポが癖になる", "同世代の共感を呼ぶ", "企業案件が来始めた", "深夜に観たくなる", "切り抜きが回り始めた",
+      "ニッチ層に刺さる", "隠れファンが多い", "毎週金曜が楽しみな", "安定して1万再生いく", "トーク力が光る",
+      "神回をたまに生み出す", "企画力で勝負する", "リアルな本音がウケる", "副業レベルを超えた", "SNSでじわじわ話題の",
+      "クセになる声質の", "独自路線を突き進む", "リピーター続出の", "マニアックすぎる", "コスパ最強の"
+    ],
+    genres: [
+      "プチプラコスメ", "カフェ巡り", "深夜ラジオ風雑談", "インディーズゲーム実況", "時短クッキング",
+      "ガジェット比較", "囁きASMR", "自宅筋トレ", "一人旅Vlog", "考察・解説",
+      "ルームツアー", "ファッションコーデ", "節約術", "文房具レビュー", "キャンプ飯",
+      "美容医療レポ", "ホラーゲーム実況", "読書紹介", "イラストメイキング", "VLOG",
+      "ライフハック", "車中泊", "スイーツ食べ比べ", "英語学習", "ボドゲ紹介"
+    ],
+    roles: [
+      "人気者", "職人", "魔術師", "注目株", "発信者",
+      "解説者", "実況者", "クリエイター", "ストリーマー", "レビューアー",
+      "達人", "名手", "ナビゲーター", "お姉さん", "お兄さん",
+      "案内人", "プロ", "研究家", "クリエイター", "中堅勢"
+    ],
+    fixed: [
+      "バズりメイクの星", "自撮り上手", "企業案件候補",
+      "ライブ配信のスパチャ常連", "広告収入で家賃を払う人", "登録者1万人で銀の盾を夢見る人"
+    ]
+  },
+  high: {
+    prefixes: [
+      "登録者数十万を誇る", "企業案件が絶えない", "オリジナルグッズ即完の", "大手事務所所属の", "トレンドを牽引する",
+      "生配信で同接数千人の", "テレビ番組にも呼ばれる", "自分のブランドを持つ", "大型イベント常連の", "タイアップ毎回好評の",
+      "海外ファンも急増中の", "書籍出版を果たした", "安定収益を確立した", "コラボ相手が豪華すぎる", "急上昇ランク常連の",
+      "業界内でも一目置かれる", "圧倒的企画力の", "マルチな才能を発揮する", "ファンの熱量が凄まじい", "次世代の顔と目される",
+      "広告代理店が放っておかない", "プロデューサー気質の", "洗練された世界観の", "バズを量産する", "実力派の"
+    ],
+    genres: [
+      "美容・コスメ", "ライフスタイル", "大型企画", "ハイテンポ実況", "エンタメ検証",
+      "ファッション", "専門テック解説", "音楽・MV", "カップル・家族", "グルメ・大食い",
+      "ビジネス・経済", "フィットネス", "旅行・絶景", "コント・寸劇", "トークバラエティ",
+      "クリエイティブ制作", "教育・教養", "eスポーツ", "DIY・建築", "ペット・動物"
+    ],
+    roles: [
+      "中堅エース", "トップクリエイター", "実力派", "カリスマ", "看板スター",
+      "インフルエンサー", "配信者", "ヒットメーカー", "表現者", "クリエイター",
+      "代表格", "主役", "リーダー", "クイーン", "キング",
+      "風雲児", "イノベーター", "スター", "プロフェッショナル", "人気者"
+    ],
+    fixed: [
+      "登録者5万の日常系", "コラボで伸びた人", "安定収益の女の子",
+      "企業案件の常連", "タワマンに引っ越した実力派", "年収が会社員の10倍になった人"
+    ]
+  },
+  pro: {
+    prefixes: [
+      "社会現象を巻き起こした", "銀・金の盾を制覇した", "国民的知名度を持つ", "一本の動画で時代を変えた", "ドームイベントを満員にする",
+      "全世代が知る", "日本のトレンドを支配する", "1000万再生を連発する", "歴史に名を刻む", "世界中のクリエイターが憧れる",
+      "個人でメディア帝国を築いた", "ニュース番組で特集される", "教科書の未来欄に載りそうな", "ギネス記録を打ち立てた", "圧倒的カリスマ性を放つ",
+      "時代を象徴する", "登録者数百万超えの", "広告界の勢力図を塗り替えた", "伝説として語り継がれる", "天賦の才と狂気を併せ持つ"
+    ],
+    genres: [
+      "超大型エンタメ", "次世代カルチャー", "全ジャンル制覇", "世界基準の動画", "国民的バラエティ",
+      "革新的な映像表現", "時代を創る企画", "音楽＆エンタメ", "トップオブトップ", "伝説の配信",
+      "記録破りの挑戦", "夢のコラボ", "社会派エンタメ", "最強の個人メディア", "グローバル発信"
+    ],
+    roles: [
+      "王者", "レジェンド", "覇者", "トップランナー", "カリスマ",
+      "怪物", "頂点", "風雲児", "スーパースター", "象徴",
+      "英雄", "パイオニア", "帝王", "女神", "神童",
+      "第一人者", "絶対王者", "開拓者", "奇跡の星", "マスター"
+    ],
+    fixed: [
+      "伝説のバズり女の子", "登録者100万の星", "YouTuber界のアイドル",
+      "収益の柱になった人", "業界を賑わせた女の子", "日本のYouTube史そのものになった人"
+    ]
+  }
+};
+
+const rankLabels = {
+  pro: { text: '伝説', cls: 'pro' },
+  high: { text: '成功', cls: 'high' },
+  mid: { text: '中堅', cls: 'mid' },
+  low: { text: '駆け出し', cls: 'low' }
+};
+
+function calculateTotalPatterns() {
+  let total = 0;
+  for (const key of Object.keys(titleDictionary)) {
+    const d = titleDictionary[key];
+    total += (d.prefixes.length * d.genres.length * d.roles.length) + d.fixed.length;
+  }
+  return total;
+}
+
+function loadSavedData() {
+  try {
+    const savedLife = localStorage.getItem(STORAGE_KEY_LIFE);
+    if (savedLife) {
+      life = parseInt(savedLife, 10) || 0;
+    }
+    const savedDex = localStorage.getItem(STORAGE_KEY_DEX);
+    if (savedDex) {
+      const parsed = JSON.parse(savedDex);
+      if (Array.isArray(parsed)) {
+        for (const [title, info] of parsed) {
+          collectedTitles.set(title, info);
+        }
+      }
+    }
+  } catch (e) {
+    // localStorage制限環境でも安全に動作
+  }
+  document.getElementById('lifeCount').textContent = `累計 ${life.toLocaleString()}回目の人生`;
+  updateDexUI();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY_LIFE, String(life));
+    localStorage.setItem(STORAGE_KEY_DEX, JSON.stringify(Array.from(collectedTitles.entries())));
+  } catch (e) {
+    // 無視
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  totalPatternCount = calculateTotalPatterns();
+  document.getElementById('totalPatternsBadge').textContent =
+    `${totalPatternCount.toLocaleString()}通り`;
+  loadSavedData();
+});
+
+function generateTitle(rankKey) {
+  const dict = titleDictionary[rankKey];
+  if (Math.random() < 0.08 && dict.fixed.length > 0) {
+    return randomChoice(dict.fixed);
+  }
+  const prefix = randomChoice(dict.prefixes);
+  const genre = randomChoice(dict.genres);
+  const role = randomChoice(dict.roles);
+  return `${prefix}${genre}${role}`;
+}
+
+function generateCohortTotal() {
+  return Math.floor(Math.random() * 100000) + 1;
+}
+
+function rollSingleLife() {
+  const talent = weightedRandom([1, 2, 3, 4, 5, 6], [25, 25, 20, 15, 10, 5]);
+  let overall = Math.floor(Math.random() * 400) + 180 + (talent - 3) * 35;
+  overall = Math.max(150, Math.min(650, overall));
+
+  const total = generateCohortTotal();
+  const percentile = Math.max(0.0001, Math.min(0.9999, (650 - overall) / 500 + (Math.random() - 0.5) * 0.1));
+  let rank = Math.floor(total * percentile) + 1;
+  rank = Math.max(1, Math.min(total, rank));
+
+  const roll = Math.random();
+  const isLegend = roll < LEGEND_PROBABILITY;
+  const isSuccess = !isLegend && roll < 0.025;
+  const isMid = !isLegend && !isSuccess && (roll < 0.18 || overall > 450);
+
+  let rankKey, title, subs, subsShort, years, tag, status;
+  if (isLegend) {
+    rankKey = 'pro';
+    title = generateTitle('pro');
+    subs = Math.floor(Math.random() * 4200000) + 800000;
+    subsShort = `${Math.floor(subs / 10000)}万人`;
+    years = Math.floor(Math.random() * 8) + 4;
+    tag = "【伝説】";
+    status = `登録者${Math.floor(subs / 10000)}万 活動${years}年 ${tag}`;
+    overall = Math.max(overall, Math.floor(Math.random() * 51) + 600);
+    rank = Math.max(1, Math.min(total, Math.ceil(total * 0.0001)));
+  } else if (isSuccess) {
+    rankKey = 'high';
+    title = generateTitle('high');
+    subs = Math.floor(Math.random() * 400000) + 80000;
+    subsShort = `${Math.floor(subs / 10000)}万人`;
+    years = Math.floor(Math.random() * 6) + 3;
+    tag = "【成功】";
+    status = `登録者${Math.floor(subs / 10000)}万 活動${years}年 ${tag}`;
+  } else if (isMid) {
+    rankKey = 'mid';
+    title = generateTitle('mid');
+    subs = Math.floor(Math.random() * 37000) + 3000;
+    subsShort = `${subs.toLocaleString()}人`;
+    years = Math.floor(Math.random() * 4) + 2;
+    tag = "";
+    status = `登録者${subs.toLocaleString()}人 活動${years}年`;
+  } else {
+    rankKey = 'low';
+    title = generateTitle('low');
+    subs = Math.floor(Math.random() * 2800) + 200;
+    subsShort = `${subs.toLocaleString()}人`;
+    years = Math.floor(Math.random() * 3) + 1;
+    tag = "";
+    status = `登録者${subs.toLocaleString()}人 活動${years}年`;
+  }
+
+  const growth = randomChoice(["早熟", "普通", "晩成"]);
+
+  const isNew = !collectedTitles.has(title);
+  if (isNew) {
+    collectedTitles.set(title, { rankKey, count: 1 });
+  } else {
+    collectedTitles.get(title).count++;
+  }
+
+  return {
+    talent,
+    overall,
+    total,
+    rank,
+    isLegend,
+    isSuccess,
+    isMid,
+    rankKey,
+    title,
+    subs,
+    subsShort,
+    years,
+    tag,
+    status,
+    growth,
+    isNew
+  };
+}
+
+function getScoreTierLabel(score) {
+  if (score >= 600) return 'SS 伝説級';
+  if (score >= 520) return 'S 超一流';
+  if (score >= 440) return 'A 有望株';
+  if (score >= 340) return 'B 標準';
+  if (score >= 240) return 'C 苦戦';
+  return 'D 底辺';
+}
+
+function renderResult(item) {
+  const resultBox = document.getElementById('result');
+  resultBox.classList.remove('rank-pro', 'rank-high', 'rank-mid', 'rank-low');
+  resultBox.classList.add(`rank-${item.rankKey}`);
+
+  const rLabel = rankLabels[item.rankKey];
+  document.getElementById('badgeRow').innerHTML = `
+    <span class="badge-rank ${rLabel.cls}">${rLabel.text}ランク</span>
+    ${item.isNew ? '<span class="badge-new">NEW! 新規称号獲得</span>' : ''}
+  `;
+
+  document.getElementById('resTitle').textContent = `「${item.title}」`;
+
+  // 総合スコアとゲージバー
+  document.getElementById('resOverall').textContent = item.overall;
+  document.getElementById('resScoreTier').textContent = getScoreTierLabel(item.overall);
+  const pct = Math.max(4, Math.min(100, Math.round(((item.overall - 150) / 500) * 100)));
+  document.getElementById('scoreGaugeFill').style.width = `${pct}%`;
+
+  // 同世代順位と上位%
+  document.getElementById('resRank').textContent = `${item.rank.toLocaleString()}位`;
+  document.getElementById('resTotalSub').textContent = `志望者 ${item.total.toLocaleString()}人中`;
+  const topRate = ((item.rank / item.total) * 100);
+  const topRateStr = topRate < 0.1 ? topRate.toFixed(3) : topRate < 1 ? topRate.toFixed(2) : topRate.toFixed(1);
+  document.getElementById('resTopPercent').textContent = `上位 ${topRateStr}%`;
+
+  // 4カード情報グリッド
+  document.getElementById('resSubs').textContent = item.subsShort;
+  document.getElementById('resYears').textContent = `${item.years}年`;
+  document.getElementById('resTalent').textContent = `設定${item.talent}`;
+  document.getElementById('resGrowth').textContent = item.growth;
+
+  // シェアテキスト（仕様通りの厳密フォーマット）
+  const share = `YouTuber人生スロットで「${item.title}」になった。\n総合${item.overall}・同世代志望者${item.total.toLocaleString()}人中${item.rank.toLocaleString()}位 ${item.tag}\n${item.status}\n素質 設定${item.talent} / 成長の型 ${item.growth}\n#YouTuber人生スロット`;
+
+  document.getElementById('shareText').textContent = share;
+  document.getElementById('xDirectLink').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(share)}`;
+}
+
+function play() {
+  if (isSpinning) return;
+  isSpinning = true;
+
+  life++;
+  const item = rollSingleLife();
+
+  document.getElementById('lifeCount').textContent = `累計 ${life.toLocaleString()}回目の人生`;
+  updateDexUI();
+  saveData();
+
+  const emptyHero = document.getElementById('emptyHero');
+  const resultBox = document.getElementById('result');
+
+  if (emptyHero) emptyHero.style.display = 'none';
+  resultBox.style.display = 'block';
+  resultBox.classList.remove('rank-pro', 'rank-high', 'rank-mid', 'rank-low');
+  document.getElementById('resTitle').textContent = '「運命を抽選中...」';
+  document.getElementById('resOverall').textContent = '...';
+  document.getElementById('scoreGaugeFill').style.width = '0%';
+
+  setTimeout(() => {
+    renderResult(item);
+    isSpinning = false;
+  }, 150);
+}
+
+function toggleDex() {
+  const panel = document.getElementById('dexPanel');
+  const btn = document.getElementById('dexToggleBtn');
+  const isOpen = panel.style.display === 'block';
+  panel.style.display = isOpen ? 'none' : 'block';
+  const count = collectedTitles.size.toLocaleString();
+  btn.innerHTML = isOpen
+    ? `称号図鑑を開く（<span id="dexCountBtn">${count}</span>種獲得）`
+    : `称号図鑑を閉じる（<span id="dexCountBtn">${count}</span>種獲得）`;
+}
+
+function setDexFilter(filterKey) {
+  currentDexFilter = filterKey;
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.filter === filterKey);
+  });
+  updateDexUI();
+}
+
+function updateDexUI() {
+  const uniqueCount = collectedTitles.size;
+  const countBtnEl = document.getElementById('dexCountBtn');
+  if (countBtnEl) countBtnEl.textContent = uniqueCount.toLocaleString();
+
+  document.getElementById('dexStatsText').textContent = `獲得数：${uniqueCount.toLocaleString()}種`;
+
+  const rate = totalPatternCount > 0 ? ((uniqueCount / totalPatternCount) * 100) : 0;
+  document.getElementById('dexPercentText').textContent = `収集率 ${rate.toFixed(2)}%`;
+  document.getElementById('dexProgressFill').style.width = `${Math.min(100, rate)}%`;
+
+  const listEl = document.getElementById('dexList');
+  if (uniqueCount === 0) {
+    listEl.innerHTML = '<div class="dex-empty">まだ称号がありません。スロットを回そう！</div>';
+    return;
+  }
+
+  const entries = Array.from(collectedTitles.entries())
+    .reverse()
+    .filter(([, info]) => currentDexFilter === 'all' || info.rankKey === currentDexFilter);
+
+  if (entries.length === 0) {
+    listEl.innerHTML = '<div class="dex-empty">このランクの称号はまだ獲得していません</div>';
+    return;
+  }
+
+  listEl.innerHTML = '';
+  for (const [title, info] of entries) {
+    const row = document.createElement('div');
+    row.className = 'dex-row';
+    const rInfo = rankLabels[info.rankKey];
+    const countHtml = info.count > 1 ? `<span class="dex-row-count">×${info.count}</span>` : '';
+    row.innerHTML = `
+      <div class="dex-row-title">「${title}」${countHtml}</div>
+      <span class="tag-mini ${rInfo.cls}">${rInfo.text}</span>
+    `;
+    listEl.appendChild(row);
+  }
+}
+
+function handleResetDex() {
+  const btn = document.getElementById('resetDexBtn');
+  if (btn.dataset.confirming === 'true') {
+    clearTimeout(resetConfirmTimer);
+    btn.dataset.confirming = 'false';
+    btn.textContent = 'データ初期化';
+    collectedTitles.clear();
+    life = 0;
+    document.getElementById('lifeCount').textContent = '累計 0回目の人生';
+    saveData();
+    updateDexUI();
+    showToast('図鑑とプレイ履歴を初期化しました');
+  } else {
+    btn.dataset.confirming = 'true';
+    btn.textContent = '本当に初期化？';
+    resetConfirmTimer = setTimeout(() => {
+      btn.dataset.confirming = 'false';
+      btn.textContent = 'データ初期化';
+    }, 3000);
+  }
+}
+
+function weightedRandom(items, weights) {
+  const total = weights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < items.length; i++) {
+    if (r < weights[i]) return items[i];
+    r -= weights[i];
+  }
+  return items[items.length - 1];
+}
+
+function randomChoice(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
+function copyShare() {
+  const text = document.getElementById('shareText').textContent;
+  if (!text) return;
+
+  const fallbackCopy = () => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '0';
+    textarea.style.left = '0';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    try {
+      const ok = document.execCommand('copy');
+      showToast(ok ? '結果をコピーしました！Xに貼り付けてね🔥' : 'コピーに失敗しました');
+    } catch (err) {
+      showToast('コピーに失敗しました');
+    }
+    document.body.removeChild(textarea);
+  };
+
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('結果をコピーしました！Xに貼り付けてね🔥');
+    }).catch(() => {
+      fallbackCopy();
+    });
+  } else {
+    fallbackCopy();
+  }
+}
+</script>
+</body>
+</html>
